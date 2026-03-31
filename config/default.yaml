@@ -1,0 +1,117 @@
+"# EfficientVision Default Configuration
+
+# Project Settings
+project:
+  name: \"EfficientVision\"
+  version: \"1.0.0\"
+  description: \"Lightweight Computer Vision with Knowledge Distillation\"
+
+# Security Settings
+security:
+  validate_inputs: true
+  verify_model_checksums: true
+  allow_downloads: true
+  max_file_size_mb: 100
+  allowed_extensions: ['.jpg', '.jpeg', '.png', '.bmp', '.tiff']
+
+# Data Configuration
+data:
+  dataset: \"cifar10\"  # cifar10, cifar100, imagenet_tiny, custom
+  root_dir: \"${DATA_ROOT:-./data}\"
+  download: true
+  val_split: 0.1
+  test_split: 0.1
+
+  # Image preprocessing
+transforms:
+  train:
+    resize: 32
+    random_crop: 32
+    random_horizontal_flip: 0.5
+    color_jitter:
+      brightness: 0.2
+      contrast: 0.2
+      saturation: 0.2
+      hue: 0.1
+    normalize:
+      mean: [0.4914, 0.4822, 0.4465]
+      std: [0.2023, 0.1994, 0.2010]
+  test:
+    resize: 32
+    normalize:
+      mean: [0.4914, 0.4822, 0.4465]
+      std: [0.2023, 0.1994, 0.2010]
+
+# Model Configuration
+models:
+  teacher:
+    name: \"resnet50\"
+    pretrained: true
+    freeze_backbone: false
+    num_classes: 10
+  student:
+    name: \"mobilenet_v2\"
+    pretrained: false
+    num_classes: 10
+
+# Knowledge Distillation
+distillation:
+  temperature: 2.0
+  alpha: 0.5  # Weight for distillation loss vs student loss
+  use_attention_transfer: false
+  use_hint_loss: false
+
+# Training Configuration
+training:
+  device: \"auto\"  # auto, cuda, cpu
+  epochs: 50
+  batch_size: 128
+  num_workers: ${NUM_WORKERS:-4}
+  pin_memory: ${PIN_MEMORY:-true}
+  gradient_accumulation_steps: 1
+  mixed_precision: false
+
+  # Optimizer
+optimizer:
+  name: \"adam\"
+  lr: 0.001
+  weight_decay: 0.0001
+  betas: [0.9, 0.999]
+
+  # Scheduler
+scheduler:
+  name: \"cosine\"
+  warmup_epochs: 5
+  min_lr: 0.00001
+
+# Evaluation
+evaluation:
+  metrics: [\"accuracy\", \"precision\", \"recall\", \"f1\"]
+  save_confusion_matrix: true
+  save_classification_report: true
+
+# Logging
+logging:
+  level: \"INFO\"
+  log_dir: \"${LOG_DIR:-./logs}\"
+  log_file: \"training.log\"
+  use_tensorboard: true
+  use_mlflow: false
+  mlflow_tracking_uri: \"${MLFLOW_TRACKING_URI:-http://localhost:5000}\"
+
+# Checkpointing
+checkpoint:
+  save_dir: \"${MODEL_DIR:-./saved_models}\"
+  save_best: true
+  save_last: true
+  save_frequency: 5  # Save every N epochs
+  monitor: \"val_accuracy\"
+  mode: \"max\"
+
+# Export
+export:
+  formats: [\"torchscript\", \"onnx\"]
+  opset_version: 13
+  dynamic_axes:
+    input: [0, 2, 3]
+    output: [0]"

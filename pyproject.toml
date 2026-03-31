@@ -1,0 +1,110 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visiondistill"
+version = "1.0.0"
+description = "Lightweight Computer Vision with Knowledge Distillation"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "VisionDistill Contributors"}
+]
+keywords = [
+    "computer-vision",
+    "knowledge-distillation",
+    "image-classification",
+    "edge-computing",
+    "pytorch",
+    "model-compression"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+
+dependencies = [
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "scikit-learn>=1.3.0",
+    "matplotlib>=3.7.0",
+    "seaborn>=0.12.0",
+    "tqdm>=4.65.0",
+    "pyyaml>=6.0",
+    "pillow>=10.0.0",
+    "opencv-python>=4.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "black>=23.0",
+    "isort>=5.12",
+    "mypy>=1.0",
+    "ruff>=0.0.260",
+]
+tracking = [
+    "mlflow>=2.0.0",
+    "wandb>=0.15.0",
+    "tensorboard>=2.13.0",
+]
+export = [
+    "onnx>=1.14.0",
+    "onnxruntime>=1.15.0",
+]
+augmentations = [
+    "albumentations>=1.3.0",
+]
+config = [
+    "hydra-core>=1.3.0",
+]
+data-version = [
+    "dvc>=3.0.0",
+]
+
+[project.scripts]
+visiondistill = "src.main:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/VisionDistill"
+Documentation = "https://github.com/yourusername/VisionDistill/docs"
+Repository = "https://github.com/yourusername/VisionDistill"
+Issues = "https://github.com/yourusername/VisionDistill/issues"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py38"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --cov=src"
